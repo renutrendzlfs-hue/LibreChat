@@ -62,7 +62,8 @@
           <form id="chat-form" class="composer">
             <textarea id="prompt" rows="1" placeholder="Message JARVIS..." aria-label="Message JARVIS"></textarea>
             <div class="composer-tools">
-              <button type="button" id="voice-input" class="tool-btn" title="Voice input">🎙</button>
+              <button type="button" id="voice-input" class="tool-btn" title="Voice input" aria-label="Start voice input">🎙</button>
+              <button type="button" id="voice-replies" class="tool-btn" title="Automatically read JARVIS replies aloud" aria-pressed="false">🔇 Voice replies off</button>
               <span class="composer-hint">JARVIS can make mistakes. Verify important information.</span>
               <button type="submit" id="send-btn" class="send-btn" aria-label="Send">↑</button>
             </div>
