@@ -1,14 +1,17 @@
-# JARVIS frontend deployment on Netlify.
-# The LibreChat API and its databases run on a separate backend host.
+# JARVIS is a static, mobile-first PWA with Netlify serverless functions.
 [build]
-  command = "npm run frontend:ci"
-  publish = "client/dist"
+  publish = "jarvis-netlify"
+  functions = "jarvis-netlify/netlify/functions"
 
 [build.environment]
   NODE_VERSION = "24.24.0"
 
-# Client-side routes should resolve to the SPA entry point.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Cache-Control = "no-store"
