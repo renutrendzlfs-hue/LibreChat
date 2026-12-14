@@ -64,3 +64,15 @@ $$;
 drop trigger if exists on_auth_user_created_jarvis on auth.users;
 create trigger on_auth_user_created_jarvis after insert on auth.users
 for each row execute procedure public.create_profile_for_user();
+
+-- Append-only usage ledger used by the server function for a daily message cap.
+create table if not exists public.usage_events (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  model text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists usage_events_user_created_idx on public.usage_events(user_id, created_at desc);
+alter table public.usage_events enable row level security;
+create policy "usage_select_own" on public.usage_events for select using (auth.uid() = user_id);
+create policy "usage_insert_own" on public.usage_events for insert with check (auth.uid() = user_id);
