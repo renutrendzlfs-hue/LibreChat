@@ -1,8 +1,14 @@
 # JARVIS frontend deployment on Netlify.
-# LibreChat's API, database, and RAG services must run on a separate backend host.
+# The LibreChat API and its databases run on a separate backend host.
 [build]
   command = "npm run frontend:ci"
   publish = "client/dist"
 
 [build.environment]
-  NODE_VERSION = "24.22.1"
+  NODE_VERSION = "24.24.0"
+
+# Client-side routes should resolve to the SPA entry point.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
