@@ -27,7 +27,7 @@ Connect the GitHub repository and choose branch `jarvis/netlify-frontend`.
 
 Build settings are in the root `netlify.toml`:
 - Publish directory: `jarvis-netlify`
-- Functions directory: `jarvis-netlify/netlify/functions`
+- Functions directory: `netlify/functions`
 - No build command is required for the standalone app.
 
 Set these environment variables in Netlify:
