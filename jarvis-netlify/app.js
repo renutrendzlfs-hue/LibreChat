@@ -29,7 +29,7 @@ $('new-chat').onclick=newChat;$('memory-open').onclick=openMemory;$('memory-clos
 $('memory-form').onsubmit=async e=>{e.preventDefault();const content=$('memory-input').value.trim();if(!content)return;const {error}=await supabase.from('memories').insert({user_id:user.id,content});if(error)toast(error.message);else{$('memory-input').value='';toast('Memory saved');loadMemories()}};
 $('signout').onclick=async()=>{await supabase.auth.signOut();user=null;conversationId=null;hide('chat-view');hide('memory-view');show('auth-view');$('account-label').textContent='Not signed in'};
 $('menu-toggle').onclick=()=>$('sidebar').classList.toggle('open');
-$('suggestions').onclick=()=>{};
+
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>sendMessage(b.dataset.prompt));
 $('voice-input').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice input is not supported in this browser.');return}const rec=new SR();const l=$('language').value;rec.lang=l==='auto'?'en-IN':l;rec.interimResults=false;rec.onresult=e=>{$('prompt').value=e.results[0][0].transcript;$('prompt').focus()};rec.onerror=()=>toast('Voice input failed. Check microphone permission.');rec.start()};
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
