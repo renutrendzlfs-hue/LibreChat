@@ -37,12 +37,14 @@ Set these environment variables in Netlify:
 - `AI_API_KEY` — server-only AI provider key (leave unset until the owner approves a provider and spending limit)
 - `AI_BASE_URL` — optional OpenAI-compatible API base URL; default is OpenAI
 - `AI_MODEL` — optional model name; default is `gpt-4o-mini`
+- `JARVIS_ALLOWED_EMAILS` — required comma-separated owner email allowlist; requests are blocked if this is not set
+- `DAILY_MESSAGE_LIMIT` — optional per-user daily request limit; defaults to 20 and is capped at 200
 
 Do not expose `AI_API_KEY` in any `VITE_*` or browser variable. Do not commit secrets to GitHub.
 
 ## Cost and safety
 
-The application code is open source and has no license charge. Netlify and Supabase may have free tiers with usage limits; verify current limits before production use. AI inference is billed by whichever provider is configured. No provider key is included and no paid AI service is activated by this code. Set provider spend limits before adding a key.
+The application code is open source and has no license charge. Netlify and Supabase may have free tiers with usage limits; verify current limits before production use. AI inference is billed by whichever provider is configured. No provider key is included and no paid AI service is activated by this code. The AI endpoint is closed until an owner email allowlist is configured, and has a default 20-message daily cap. Set provider spend limits before adding a key.
 
 ## Current status
 
