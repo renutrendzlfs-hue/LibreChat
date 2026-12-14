@@ -1,7 +1,7 @@
 # JARVIS is a static, mobile-first PWA with Netlify serverless functions.
 [build]
   publish = "jarvis-netlify"
-  functions = "jarvis-netlify/netlify/functions"
+  functions = "netlify/functions"
 
 [build.environment]
   NODE_VERSION = "24.24.0"
